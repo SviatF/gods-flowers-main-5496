@@ -26,6 +26,9 @@ function Index() {
         <Advantages />
         <Cases />
         <Faq />
+        <div className="container-x py-5 text-center text-[13px] text-ink-soft">
+          <a href="/about/" className="underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Про академію GOD'S FLOWERS</a>
+        </div>
       </main>
       <Footer />
       <MobilePurchaseBar />

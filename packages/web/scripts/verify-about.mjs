@@ -1,0 +1,15 @@
+import {readFile,access} from "node:fs/promises";
+import assert from "node:assert/strict";
+const html=await readFile(new URL("../dist/about/index.html",import.meta.url),"utf8");
+const root=await readFile(new URL("../dist/index.html",import.meta.url),"utf8");
+assert.equal((html.match(/<h1\b/g)||[]).length,1);
+assert.ok(html.includes('rel="canonical" href="https://godsflowersschool.online/about/"'));
+const links=html.match(/<a\b[^>]*href="https:\/\/pts-cooperation\.com\/[^"]*"[^>]*>[^<]*<\/a>/g)||[];
+assert.equal(links.length,1);
+assert.ok(links[0].includes('utm_source=godsflowers&amp;utm_medium=referral&amp;utm_campaign=client_partners&amp;utm_content=about_page'));
+assert.ok(links[0].includes('rel="nofollow">PTS Cooperation</a>'));
+assert.ok(html.includes('src="/partners/pts-mark.svg"'));
+assert.ok(!root.includes("https://pts-cooperation.com/"));
+assert.ok(!html.includes('type="module"'));
+await access(new URL("../dist/partners/pts-mark.svg",import.meta.url));
+console.log("Verified static academy page, canonical, partner link and SVG");
